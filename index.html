@@ -515,7 +515,7 @@ let sourceSheets=[];Promise.resolve([{"name": "Hoja1 (8)", "cells": {"A1": {"v":
     if (ventaManualEl && manualVsDigitalEl) {
       const ventaBase = (typeof calc === "function" && typeof current !== "undefined" && current) ? calc(current).sales : 0;
       const ventaManual = ventaBase + (valores.rrGas || 0);
-      const diffManual = ventaManual - (valores.rrDigital || 0);
+      // El total digital suma todos los medios, incluidos los paquetes parciales.\n      const diffManual = ventaManual - total;
       const dentroRango = Math.abs(diffManual) <= 600;
       ventaManualEl.textContent = "₡" + formatoConCero(ventaManual);
       manualVsDigitalEl.textContent = (diffManual < 0 ? "₡-" : "₡") + formatoConCero(Math.abs(diffManual));
