@@ -1,5 +1,5 @@
-const CACHE = "caja-combustibles-v5";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./install.js"];
+const CACHE = "caja-combustibles-v7";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./install.js", "./recaudacion.html"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
