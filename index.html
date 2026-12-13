@@ -518,10 +518,9 @@ let sourceSheets=[];Promise.resolve([{"name": "Hoja1 (8)", "cells": {"A1": {"v":
     if (ventaManualEl && manualVsDigitalEl) {
       const ventaBase = (typeof calc === "function" && typeof current !== "undefined" && current) ? calc(current).sales : 0;
       const ventaManual = ventaBase + (valores.rrGas || 0);
-      // El total digital es la suma de todos los medios de recaudación.
-      // Antes se comparaba solo contra el campo Digital y los demás medios
-      // (incluidos los paquetes parciales) no movían este marcador.
-      const diffManual = ventaManual - total;
+      // Esta diferencia compara la venta manual contra el monto Digital.
+      // Gas solo aumenta la venta manual; no reemplaza al monto Digital.
+      const diffManual = ventaManual - (valores.rrDigital || 0);
       const dentroRango = diffManual >= 0;
       ventaManualEl.textContent = "₡" + formatoConCero(ventaManual);
       manualVsDigitalEl.textContent = (diffManual < 0 ? "₡-" : "₡") + formatoConCero(Math.abs(diffManual));
