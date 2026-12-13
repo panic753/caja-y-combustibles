@@ -403,6 +403,9 @@ let sourceSheets=[];Promise.resolve([{"name": "Hoja1 (8)", "cells": {"A1": {"v":
     }
     rapidaView.hidden = !esRapida;
     editor.hidden = esRapida;
+    // Fuerza la visibilidad también en teléfonos que conservan estilos/cache antiguos.
+    rapidaView.style.display = esRapida ? "block" : "none";
+    editor.style.display = esRapida ? "none" : "";
     history.hidden = true;
     if (footerEl) footerEl.hidden = esRapida;
     if (newBtn) newBtn.hidden = esRapida;
@@ -515,7 +518,10 @@ let sourceSheets=[];Promise.resolve([{"name": "Hoja1 (8)", "cells": {"A1": {"v":
     if (ventaManualEl && manualVsDigitalEl) {
       const ventaBase = (typeof calc === "function" && typeof current !== "undefined" && current) ? calc(current).sales : 0;
       const ventaManual = ventaBase + (valores.rrGas || 0);
-      // El total digital suma todos los medios, incluidos los paquetes parciales.\n      const diffManual = ventaManual - total;
+      // El total digital es la suma de todos los medios de recaudación.
+      // Antes se comparaba solo contra el campo Digital y los demás medios
+      // (incluidos los paquetes parciales) no movían este marcador.
+      const diffManual = ventaManual - total;
       const dentroRango = diffManual >= 0;
       ventaManualEl.textContent = "₡" + formatoConCero(ventaManual);
       manualVsDigitalEl.textContent = (diffManual < 0 ? "₡-" : "₡") + formatoConCero(Math.abs(diffManual));
