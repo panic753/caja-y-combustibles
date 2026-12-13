@@ -546,7 +546,8 @@ let sourceSheets=[];Promise.resolve([{"name": "Hoja1 (8)", "cells": {"A1": {"v":
     });
   });
 
-  const limpiarBtn = document.getElementById("limpiar");\n  if (limpiarBtn) limpiarBtn.addEventListener("click", () => {
+  const limpiarBtn = document.getElementById("limpiar");
+  if (limpiarBtn) limpiarBtn.addEventListener("click", () => {
     campos.forEach(campo => {
       if (campo.id !== "cambio") campo.value = "";
     });
