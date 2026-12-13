@@ -410,7 +410,8 @@ let sourceSheets=[];Promise.resolve([{"name": "Hoja1 (8)", "cells": {"A1": {"v":
     if (footerEl) footerEl.hidden = esRapida;
     if (newBtn) newBtn.hidden = esRapida;
     const refreshButton = document.getElementById("refreshApp");
-    if (refreshButton) refreshButton.hidden = esRapida;\n    tabCierre.classList.toggle("active", !esRapida);
+    if (refreshButton) refreshButton.hidden = esRapida;
+    tabCierre.classList.toggle("active", !esRapida);
     tabRapida.classList.toggle("active", esRapida);
     tabCierre.setAttribute("aria-selected", String(!esRapida));
     tabRapida.setAttribute("aria-selected", String(esRapida));
