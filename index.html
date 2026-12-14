@@ -492,6 +492,7 @@ let sourceSheets=[];Promise.resolve([{"name": "Hoja1 (8)", "cells": {"A1": {"v":
     document.getElementById("parcialesMonto").textContent = "₡" + formatoConCero(montoParciales);
 
     const total =
+      (valores.rrGas || 0) +
       montoParciales +
       valores.parcialMonedas +
       valores.monedas +
