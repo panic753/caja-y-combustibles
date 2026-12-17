@@ -506,7 +506,8 @@ let sourceSheets=[];Promise.resolve([{"name": "Hoja1 (8)", "cells": {"A1": {"v":
     const totalEl = document.getElementById("total");
     totalEl.textContent = "₡" + formatoConCero(total);
 
-    const diff = total - (valores.rrDigital || 0);\n    try { localStorage.setItem("bomba-digital-diff", JSON.stringify({value: diff, updated: Date.now()})); } catch {}
+    const diff = total - (valores.rrDigital || 0);
+    try { localStorage.setItem("bomba-digital-diff", JSON.stringify({value: diff, updated: Date.now()})); } catch {}
     totalEl.classList.toggle("negativo", diff < 0);
     const diffBox = document.getElementById("rrDiffBox");
     const diffMonto = document.getElementById("rrDiffMonto");
