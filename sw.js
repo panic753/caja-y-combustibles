@@ -1,4 +1,4 @@
-const CACHE = "caja-combustibles-v8";
+const CACHE = "caja-combustibles-v9";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./install.js", "./recaudacion.html"];
 
 self.addEventListener("install", event => {
