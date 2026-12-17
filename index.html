@@ -480,7 +480,7 @@ let sourceSheets=[];Promise.resolve([{"name": "Hoja1 (8)", "cells": {"A1": {"v":
     current.rrDigital = valores.rrDigital || 0;
     current.rrGas = valores.rrGas || 0;
     if (typeof persist === "function") persist();
-    if (typeof totals === "function") totals();
+    if (typeof totals === "function") totals(); const ventaBase=typeof calc==="function"?calc(current).sales:0; const d=ventaBase+(valores.rrGas||0)-(valores.rrDigital||0); const de=document.getElementById("diff"), dl=document.getElementById("diffLabel"), dc=document.getElementById("diffCard"); if(de)de.textContent=(d<0?"₡-":"₡")+Math.round(Math.abs(d)).toLocaleString("de-DE"); if(dl)dl.textContent=d<0?"Faltante":d>0?"Sobrante por conciliar":"Caja balanceada"; if(dc){dc.classList.toggle("negative",d<0);dc.classList.toggle("positive",d>0)}
   }
 
   function calcular(guardar = false, propagar = true) {
