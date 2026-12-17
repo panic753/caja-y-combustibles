@@ -524,7 +524,8 @@ let sourceSheets=[];Promise.resolve([{"name": "Hoja1 (8)", "cells": {"A1": {"v":
       // Esta diferencia compara la venta manual contra el monto Digital.
       // Gas solo aumenta la venta manual; no reemplaza al monto Digital.
       const diffManual = ventaManual - (valores.rrDigital || 0);
-      try { localStorage.setItem("bomba-digital-diff", JSON.stringify({value: diffManual, updated: Date.now()})); } catch {}\n      const dentroRango = diffManual >= 0;
+      try { localStorage.setItem("bomba-digital-diff", JSON.stringify({value: diffManual, updated: Date.now()})); } catch {}
+      const dentroRango = diffManual >= 0;
       ventaManualEl.textContent = "₡" + formatoConCero(ventaManual);
       manualVsDigitalEl.textContent = (diffManual < 0 ? "₡-" : "₡") + formatoConCero(Math.abs(diffManual));
       manualVsDigitalEl.classList.toggle("positivo", dentroRango);
