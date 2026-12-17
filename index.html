@@ -559,7 +559,67 @@ let sourceSheets=[];Promise.resolve([{"name": "Hoja1 (8)", "cells": {"A1": {"v":
     calcular(true);
   });
 
+  function importFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const fuelSpecs = [
+      { key: "d", match: "diesel", fallbackIdx: 0 },
+      { key: "s", match: "super", fallbackIdx: 1 },
+      { key: "r", match: "regular", fallbackIdx: 2 }
+    ];
+
+    const parsed = fuelSpecs.map(spec => {
+      const rawValues = params.getAll(spec.key);
+      const pairs = [];
+      for (const raw of rawValues) {
+        for (const chunk of raw.split(/[,;]+/)) {
+          const item = chunk.trim();
+          if (!item) continue;
+          const parts = item.split(/[-–]/);
+          if (parts.length < 2) continue;
+          const open = num(parts[0]);
+          const close = num(parts[1]);
+          pairs.push({ open, close });
+        }
+      }
+      return { ...spec, pairs };
+    });
+
+    if (!parsed.some(item => item.pairs.length > 0)) return false;
+
+    if (typeof fresh === "function") fresh(false);
+    if (typeof current === "undefined" || !current || !Array.isArray(current.groups)) return false;
+
+    const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+    for (const item of parsed) {
+      if (!item.pairs.length) continue;
+      const group =
+        current.groups.find(g => norm(g.name).includes(item.match)) ||
+        current.groups[item.fallbackIdx];
+      if (!group || !Array.isArray(group.meters)) continue;
+
+      item.pairs.forEach((pair, idx) => {
+        if (idx < group.meters.length) {
+          group.meters[idx].open = pair.open;
+          group.meters[idx].close = pair.close;
+        } else if (group.meters.length < 8) {
+          group.meters.push({ open: pair.open, close: pair.close });
+        }
+      });
+    }
+
+    if (typeof openRecord === "function") openRecord(current);
+    if (typeof flash === "function") {
+      flash("Lecturas importadas desde el enlace (Diésel, Súper y Regular).");
+    }
+    if (window.history && typeof window.history.replaceState === "function") {
+      window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+    }
+    return true;
+  }
+
   setTimeout(() => {
+    importFromUrl();
     if (typeof current !== "undefined" && current) {
       syncFromCurrent();
     } else {
