@@ -396,14 +396,8 @@ let sourceSheets=[];Promise.resolve([{"name": "Hoja1 (8)", "cells": {"A1": {"v":
 
   function setTab(vista) {
     const esRapida = vista === "rapida";
-    if (esRapida) {
-      syncFromCurrent();
-    } else if (typeof current !== "undefined" && current && typeof openRecord === "function") {
-      openRecord(current);
-    }
     rapidaView.hidden = !esRapida;
     editor.hidden = esRapida;
-    // Fuerza la visibilidad también en teléfonos que conservan estilos/cache antiguos.
     rapidaView.style.display = esRapida ? "block" : "none";
     editor.style.display = esRapida ? "none" : "";
     history.hidden = true;
@@ -415,6 +409,16 @@ let sourceSheets=[];Promise.resolve([{"name": "Hoja1 (8)", "cells": {"A1": {"v":
     tabRapida.classList.toggle("active", esRapida);
     tabCierre.setAttribute("aria-selected", String(!esRapida));
     tabRapida.setAttribute("aria-selected", String(esRapida));
+    try {
+      if (esRapida) syncFromCurrent();
+      else if (typeof current !== "undefined" && current) {
+        if (typeof openRecord === "function") openRecord(current);
+        editor.hidden = false;
+        editor.style.display = "";
+      }
+    } catch (error) {
+      console.error("No se pudo actualizar la vista", error);
+    }
   }
 
   const refreshBtn = document.getElementById("refreshApp");
